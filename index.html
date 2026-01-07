@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chatbot Frontend Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Icon font (for clean icons) -->
+  <link
+    href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    rel="stylesheet"
+  />
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="bx bx-bot"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">AI Chatboard</span>
+            <span class="brand-subtitle">Frontend • 2nd Year Project</span>
+          </div>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme">
+          <i class="bx bx-moon"></i>
+        </button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item nav-item-active">
+          <i class="bx bx-grid-alt"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item">
+          <i class="bx bx-message-rounded-dots"></i>
+          <span>Chats</span>
+        </button>
+        <button class="nav-item">
+          <i class="bx bx-cog"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <p class="section-label">Model configuration</p>
+
+        <label class="field-label" for="modelSelect">Model</label>
+        <select id="modelSelect" class="field-select">
+          <option value="gpt-5.1-thinking">gpt-5.1-thinking</option>
+          <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+          <option value="student-local-llm">student-local-llm</option>
+        </select>
+
+        <label class="field-label" for="temperatureRange">Temperature</label>
+        <input
+          type="range"
+          id="temperatureRange"
+          min="0"
+          max="1"
+          step="0.1"
+          value="0.7"
+        />
+        <p class="info-text">
+          Current: <span id="temperatureValue">0.7</span>
+        </p>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusText">Backend: Mock mode</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="footer-text">
+          Designed for<br />
+          <strong>AIML / CSE</strong> students
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div>
+          <h1>AI Chatbot Frontend Dashboard</h1>
+          <p class="subtitle">
+            Test prompts, control settings and preview chatbot responses.
+          </p>
+        </div>
+        <div class="user-badge">
+          <div class="user-info">
+            <span class="user-name">Student</span>
+            <span class="user-role">2nd Year • AIML</span>
+          </div>
+          <div class="user-avatar">ST</div>
+        </div>
+      </header>
+
+      <!-- METRICS -->
+      <section class="metrics">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Total messages</span>
+            <i class="bx bx-message-rounded-detail"></i>
+          </div>
+          <div id="metricMessages" class="metric-value">0</div>
+          <div class="metric-subtext">Current session</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>User messages</span>
+            <i class="bx bx-user"></i>
+          </div>
+          <div id="metricUserMessages" class="metric-value">0</div>
+          <div class="metric-subtext">Sent by you</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Bot messages</span>
+            <i class="bx bx-bot"></i>
+          </div>
+          <div id="metricBotMessages" class="metric-value">0</div>
+          <div class="metric-subtext">Simulated replies</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Last activity</span>
+            <i class="bx bx-time-five"></i>
+          </div>
+          <div id="metricLastActivity" class="metric-value">–</div>
+          <div class="metric-subtext">Time of last message</div>
+        </div>
+      </section>
+
+      <!-- CONTENT: CHAT + SIDE -->
+      <section class="content">
+        <!-- CHAT PANEL -->
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h2>Chat window</h2>
+              <p class="chat-subtitle">
+                Type a message and see a simulated AI response.
+              </p>
+            </div>
+            <button id="newChatBtn" class="small-btn">
+              <i class="bx bx-plus"></i>
+              <span>New chat</span>
+            </button>
+          </div>
+
+          <!-- MESSAGES -->
+          <div id="chatMessages" class="chat-messages">
+            <!-- Filled by JavaScript -->
+          </div>
+
+          <!-- TYPING INDICATOR -->
+          <div id="typingIndicator" class="typing-indicator hidden">
+            <span></span><span></span><span></span>
+          </div>
+
+          <!-- INPUT AREA -->
+          <div class="chat-input">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Write a message... (Enter = send, Shift+Enter = new line)"
+            ></textarea>
+            <button id="sendBtn" class="send-btn">
+              <span>Send</span>
+              <i class="bx bx-send"></i>
+            </button>
+          </div>
+
+          <!-- QUICK PROMPTS -->
+          <div class="quick-prompts">
+            <span>Try prompts:</span>
+            <button class="prompt-btn">Explain stack vs queue</button>
+            <button class="prompt-btn">Debug this C code error</button>
+            <button class="prompt-btn">Give 3 AI project ideas</button>
+          </div>
+        </section>
+
+        <!-- SIDE PANEL -->
+        <aside class="side-panel">
+          <div class="card">
+            <h3>Request payload (mock)</h3>
+            <pre id="requestPreview" class="code-box">
+{
+  "model": "gpt-5.1-thinking",
+  "temperature": 0.7,
+  "message": "Hello, AI!"
+}
+            </pre>
+            <p class="info-text small">
+              In a real system, this JSON would be sent to your backend (Python/Node) which calls the AI API.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Session details</h3>
+            <ul class="info-list">
+              <li><span>Mode:</span> <span>Frontend mock only</span></li>
+              <li><span>Theme:</span> <span id="infoTheme">Dark</span></li>
+              <li><span>Selected model:</span> <span id="infoSelectedModel">gpt-5.1-thinking</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>About this UI</h3>
+            <p class="info-text small">
+              This 2nd year project shows HTML structure, CSS dashboard design and core JavaScript:
+              events, functions, arrays, JSON, conditions and a simple simulated AI response.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- External JavaScript -->
+  <!-- React CDN -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+<!-- Advanced React Logic -->
+<script src="reactApp.js"></script>
+
+</body>
+</html>
